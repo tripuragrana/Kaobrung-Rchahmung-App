@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
     <meta name="google-site-verification" content="DEu3Rbo7NEQ3EdxV6o7Mm-CzTxijsNruqrGyilaeo8w" />
     <meta charset="UTF-8">
@@ -22,16 +22,37 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
     <style>
+        /* Default Dark Theme with App's Violet-Purple Branding */
         :root {
             --bg: #0b1120;
-            --card: rgba(30, 41, 59, 0.7);
-            --border: rgba(148, 163, 184, 0.15);
-            --primary: #22c55e;
-            --primary-hover: #16a34a;
-            --accent: #38bdf8;
+            --bg-radial: #2e1065;
+            --card: rgba(30, 41, 59, 0.72);
+            --card-strong: rgba(15, 23, 42, 0.9);
+            --border: rgba(167, 139, 250, 0.22);
+            --primary-start: #A124D3;
+            --primary-end: #5A1291;
+            --primary: #A124D3;
+            --accent: #c084fc;
+            --green: #22c55e;
+            --green-hover: #16a34a;
             --text: #f8fafc;
-            --muted: #94a3b8;
+            --muted: #cbd5e1;
+            --sub-bg: rgba(15, 23, 42, 0.68);
         }
+
+        /* Light Theme */
+        [data-theme="light"] {
+            --bg: #f5f3ff;
+            --bg-radial: #e9d5ff;
+            --card: rgba(255, 255, 255, 0.9);
+            --card-strong: rgba(255, 255, 255, 0.98);
+            --border: rgba(126, 34, 206, 0.2);
+            --accent: #7e22ce;
+            --text: #1e1b4b;
+            --muted: #475569;
+            --sub-bg: rgba(237, 233, 254, 0.7);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -39,10 +60,11 @@
         }
         body {
             font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
-            background: radial-gradient(circle at top right, #1e293b, var(--bg) 60%);
+            background: radial-gradient(circle at top right, var(--bg-radial), var(--bg) 60%);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
+            transition: background 0.3s ease, color 0.3s ease;
         }
         .container {
             max-width: 1050px;
@@ -54,6 +76,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
             padding: 12px 0 32px;
         }
         .brand {
@@ -66,33 +90,59 @@
             letter-spacing: -0.5px;
         }
         .brand img {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 10px;
             object-fit: cover;
+            border: 2px solid var(--accent);
         }
         .brand span {
-            color: var(--primary);
+            background: linear-gradient(135deg, #c084fc, #a124d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .nav-badge {
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
             font-size: 0.85rem;
-            padding: 6px 14px;
+            font-weight: 700;
+            padding: 7px 14px;
             border-radius: 999px;
             background: var(--card);
             border: 1px solid var(--border);
-            color: var(--accent);
+            color: var(--text);
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
         }
+        .nav-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-1px);
+        }
+        .nav-badge {
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: #ffffff;
+        }
+
         /* Hero Section */
         .hero {
             position: relative;
             overflow: hidden;
             text-align: center;
             padding: 48px 20px 56px;
-            background: linear-gradient(145deg, rgba(30,41,59,0.6), rgba(15,23,42,0.8));
+            background: var(--card);
             border: 1px solid var(--border);
             border-radius: 28px;
             backdrop-filter: blur(12px);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
         }
         .hero-logo {
             width: 96px;
@@ -100,31 +150,66 @@
             border-radius: 24px;
             object-fit: cover;
             margin-bottom: 20px;
-            border: 2px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            border: 2px solid var(--accent);
+            box-shadow: 0 12px 30px rgba(161, 36, 211, 0.35);
         }
         .pill {
             display: inline-block;
             padding: 6px 16px;
             border-radius: 999px;
-            background: rgba(34, 197, 94, 0.15);
-            color: var(--primary);
+            background: rgba(161, 36, 211, 0.16);
+            color: var(--accent);
             font-size: 0.85rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 20px;
-            border: 1px solid rgba(34, 197, 94, 0.3);
+            border: 1px solid rgba(161, 36, 211, 0.38);
         }
+
+        /* Animated Eye-Catching Title */
         h1 {
-            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-size: clamp(2rem, 4.8vw, 3.35rem);
             font-weight: 800;
-            line-height: 1.15;
+            line-height: 1.2;
             margin-bottom: 16px;
-            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            background: linear-gradient(
+                90deg,
+                #ffffff 0%,
+                #c084fc 25%,
+                #f472b6 50%,
+                #38bdf8 75%,
+                #ffffff 100%
+            );
+            background-size: 250% auto;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            animation: titleShimmer 4.5s linear infinite, titleFloat 3.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(161, 36, 211, 0.35));
         }
+        [data-theme="light"] h1 {
+            background: linear-gradient(
+                90deg,
+                #3b0764 0%,
+                #9333ea 25%,
+                #db2777 50%,
+                #0284c7 75%,
+                #3b0764 100%
+            );
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(147, 51, 234, 0.2));
+        }
+        @keyframes titleShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 250% center; }
+        }
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
         .subtitle {
-            font-size: 1.125rem;
+            font-size: 1.1rem;
             color: var(--muted);
             max-width: 650px;
             margin: 0 auto 32px;
@@ -133,35 +218,33 @@
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            background: var(--primary);
-            color: #052e16;
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: #ffffff;
             font-size: 1.1rem;
             font-weight: 700;
             padding: 16px 36px;
             border-radius: 16px;
             text-decoration: none;
             transition: all 0.25s ease;
-            box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(161, 36, 211, 0.5);
         }
         .btn-download:hover {
-            background: var(--primary-hover);
-            color: #ffffff;
             transform: translateY(-2px);
-            box-shadow: 0 15px 30px -5px rgba(34, 197, 94, 0.5);
+            box-shadow: 0 15px 30px -5px rgba(161, 36, 211, 0.65);
         }
-        /* Status Badges (Point 1) */
+        /* Status Badges */
         .meta-info {
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 12px;
             margin-top: 28px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text);
         }
         .stat-badge {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--sub-bg);
+            border: 1px solid var(--border);
             padding: 7px 15px;
             border-radius: 999px;
             font-weight: 600;
@@ -196,8 +279,8 @@
         .sticker-right {
             top: 120px;
             right: 36px;
-            background: linear-gradient(135deg, #a855f7, #6d28d9);
-            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.45);
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            box-shadow: 0 10px 25px rgba(161, 36, 211, 0.45);
             transform: rotate(10deg);
             animation: floatRight 3.4s ease-in-out infinite;
         }
@@ -218,6 +301,7 @@
             text-align: center;
             font-size: 1.75rem;
             margin: 64px 0 32px;
+            color: var(--text);
         }
         .screenshots {
             display: flex;
@@ -228,7 +312,7 @@
         }
         .screenshots::-webkit-scrollbar { height: 8px; }
         .screenshots::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.35);
+            background: rgba(161, 36, 211, 0.4);
             border-radius: 999px;
         }
         .shot-card {
@@ -243,7 +327,7 @@
         }
         .shot-card:hover {
             transform: translateY(-6px);
-            border-color: rgba(34, 197, 94, 0.45);
+            border-color: var(--primary);
         }
         .shot-card img {
             width: 100%;
@@ -259,7 +343,42 @@
             font-weight: 600;
         }
 
-        /* Lightbox Preview (Point 2) */
+        /* YouTube Video Gallery */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+        .video-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 10px;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+        .video-frame {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #000;
+        }
+        .video-frame iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Lightbox Preview */
         .lightbox-overlay {
             position: fixed;
             inset: 0;
@@ -275,15 +394,12 @@
             visibility: hidden;
             transition: all 0.25s ease;
         }
-        .lightbox-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
+        .lightbox-overlay.show { opacity: 1; visibility: visible; }
         .lightbox-img {
             max-width: 92%;
             max-height: 82vh;
             border-radius: 16px;
-            border: 2px solid rgba(148, 163, 184, 0.25);
+            border: 2px solid var(--border);
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
         }
         .lightbox-caption {
@@ -323,7 +439,7 @@
         }
         .card:hover {
             transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.4);
+            border-color: var(--accent);
         }
         .icon {
             font-size: 1.8rem;
@@ -358,20 +474,49 @@
             min-width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: rgba(56, 189, 248, 0.15);
-            color: var(--accent);
+            background: linear-gradient(135deg, var(--primary-start), var(--primary-end));
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 0.9rem;
-            border: 1px solid rgba(56, 189, 248, 0.3);
         }
 
-        /* QR Code Card with Centered Logo (Point 4) */
+        /* Latest Version Download Box */
+        .latest-release-box {
+            background: linear-gradient(135deg, rgba(161, 36, 211, 0.2), rgba(90, 18, 145, 0.3));
+            border: 2px solid var(--accent);
+            border-radius: 24px;
+            padding: 32px 24px;
+            margin-top: 32px;
+            text-align: center;
+        }
+        .btn-latest-version {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 16px;
+            background: var(--green);
+            color: #052e16;
+            font-size: 1.08rem;
+            font-weight: 800;
+            padding: 15px 34px;
+            border-radius: 16px;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
+            transition: all 0.25s ease;
+        }
+        .btn-latest-version:hover {
+            background: var(--green-hover);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* QR Code Card with Centered Logo */
         .qr-section {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(15, 23, 42, 0.9));
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 24px;
             padding: 32px 24px;
             margin-top: 32px;
@@ -384,7 +529,7 @@
             padding: 14px;
             border-radius: 20px;
             margin: 20px 0 14px;
-            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.45);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.3);
         }
         .qr-image {
             display: block;
@@ -408,8 +553,8 @@
 
         /* Payment Guide Section */
         .payment-card {
-            background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.9));
-            border: 1px solid rgba(34, 197, 94, 0.25);
+            background: var(--card);
+            border: 1px solid rgba(34, 197, 94, 0.35);
             border-radius: 24px;
             padding: 32px;
             margin-top: 32px;
@@ -421,7 +566,7 @@
             margin: 24px 0;
         }
         .pay-box {
-            background: rgba(11, 17, 32, 0.65);
+            background: var(--sub-bg);
             border: 1px solid var(--border);
             border-radius: 18px;
             padding: 20px;
@@ -429,20 +574,17 @@
             flex-direction: column;
             gap: 8px;
         }
-        .pay-box.bkash { border-color: rgba(226, 19, 110, 0.45); }
-        .pay-box.nagad { border-color: rgba(246, 147, 32, 0.45); }
-        .pay-name {
-            font-weight: 800;
-            font-size: 1.05rem;
-        }
-        .pay-box.bkash .pay-name { color: #f472b6; }
-        .pay-box.nagad .pay-name { color: #fb923c; }
+        .pay-box.bkash { border-color: rgba(226, 19, 110, 0.5); }
+        .pay-box.nagad { border-color: rgba(246, 147, 32, 0.5); }
+        .pay-name { font-weight: 800; font-size: 1.05rem; }
+        .pay-box.bkash .pay-name { color: #e11d48; }
+        .pay-box.nagad .pay-name { color: #ea580c; }
         .pay-num-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.05);
+            background: rgba(161, 36, 211, 0.08);
             padding: 10px 14px;
             border-radius: 12px;
             margin-top: 4px;
@@ -451,29 +593,29 @@
             font-family: 'Plus Jakarta Sans', monospace;
             font-size: 1.15rem;
             font-weight: 700;
-            color: #fff;
+            color: var(--text);
             letter-spacing: 0.5px;
         }
         .btn-copy {
-            background: rgba(56, 189, 248, 0.15);
+            background: rgba(161, 36, 211, 0.16);
             color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.35);
+            border: 1px solid rgba(161, 36, 211, 0.4);
             padding: 5px 12px;
             border-radius: 8px;
             font-size: 0.82rem;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             transition: all 0.2s ease;
         }
         .btn-copy:hover {
-            background: var(--accent);
-            color: #0b1120;
+            background: var(--primary);
+            color: #ffffff;
         }
         .pay-note {
             font-size: 0.92rem;
             color: var(--muted);
-            background: rgba(34, 197, 94, 0.08);
-            border-left: 3px solid var(--primary);
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 3px solid var(--green);
             padding: 14px 16px;
             border-radius: 8px;
         }
@@ -496,7 +638,7 @@
             color: #fff;
         }
 
-        /* Testimonials / Reviews (Point 5) */
+        /* Testimonials */
         .review-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -506,24 +648,11 @@
             flex-direction: column;
             gap: 12px;
         }
-        .stars {
-            color: #facc15;
-            font-size: 1rem;
-            letter-spacing: 2px;
-        }
-        .review-text {
-            color: #e2e8f0;
-            font-size: 0.95rem;
-            font-style: italic;
-        }
-        .reviewer {
-            margin-top: auto;
-            font-size: 0.88rem;
-            color: var(--accent);
-            font-weight: 700;
-        }
+        .stars { color: #facc15; font-size: 1rem; letter-spacing: 2px; }
+        .review-text { color: var(--text); font-size: 0.95rem; font-style: italic; }
+        .reviewer { margin-top: auto; font-size: 0.88rem; color: var(--accent); font-weight: 700; }
 
-        /* Changelog / What's New (Point 6) */
+        /* Changelog */
         .changelog-card {
             background: var(--card);
             border: 1px solid var(--border);
@@ -542,15 +671,11 @@
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
         }
-        .changelog-ver {
-            font-weight: 800;
-            font-size: 1.15rem;
-            color: var(--primary);
-        }
+        .changelog-ver { font-weight: 800; font-size: 1.15rem; color: var(--accent); }
         .changelog-date {
             font-size: 0.85rem;
             color: var(--muted);
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--sub-bg);
             padding: 4px 12px;
             border-radius: 999px;
         }
@@ -564,7 +689,7 @@
         }
         .changelog-list li::before {
             content: '✔';
-            color: var(--primary);
+            color: var(--green);
             margin-right: 10px;
             font-weight: 700;
         }
@@ -582,9 +707,8 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             overflow: hidden;
-            transition: border-color 0.2s ease;
         }
-        .faq-item[open] { border-color: rgba(56, 189, 248, 0.45); }
+        .faq-item[open] { border-color: var(--accent); }
         .faq-item summary {
             padding: 18px 22px;
             font-weight: 700;
@@ -597,24 +721,16 @@
             color: var(--text);
         }
         .faq-item summary::-webkit-details-marker { display: none; }
-        .faq-item summary::after {
-            content: '+';
-            font-size: 1.4rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
-        .faq-item[open] summary::after {
-            content: '−';
-            color: var(--primary);
-        }
+        .faq-item summary::after { content: '+'; font-size: 1.4rem; color: var(--accent); font-weight: 600; }
+        .faq-item[open] summary::after { content: '−'; color: var(--green); }
         .faq-answer {
             padding: 12px 22px 18px;
             color: var(--muted);
             font-size: 0.96rem;
-            border-top: 1px solid rgba(148, 163, 184, 0.08);
+            border-top: 1px solid var(--border);
         }
 
-        /* Footer & Direct Call / Privacy Policy (Point 7) */
+        /* Footer */
         footer {
             text-align: center;
             padding: 48px 0 36px;
@@ -628,13 +744,13 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 18px;
+            gap: 14px;
             margin-bottom: 16px;
         }
         .footer-links a, .footer-links button {
             color: var(--accent);
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: var(--sub-bg);
+            border: 1px solid var(--border);
             padding: 7px 16px;
             border-radius: 999px;
             text-decoration: none;
@@ -645,8 +761,8 @@
             transition: all 0.2s ease;
         }
         .footer-links a:hover, .footer-links button:hover {
-            background: var(--accent);
-            color: #0b1120;
+            background: var(--primary);
+            color: #ffffff;
         }
 
         /* Floating WhatsApp Button */
@@ -672,13 +788,8 @@
         .whatsapp-float:hover {
             transform: translateY(-4px) scale(1.03);
             background: #1ebe5d;
-            box-shadow: 0 14px 30px rgba(37, 211, 102, 0.6);
         }
-        .whatsapp-float svg {
-            width: 26px;
-            height: 26px;
-            fill: currentColor;
-        }
+        .whatsapp-float svg { width: 26px; height: 26px; fill: currentColor; }
         @media (max-width: 600px) {
             .whatsapp-float span { display: none; }
             .whatsapp-float {
@@ -690,13 +801,10 @@
             }
         }
 
-        /* Generic Modal (App Download Popup & Privacy Policy) */
+        /* Modals */
         .app-modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background: rgba(2, 6, 23, 0.78);
             backdrop-filter: blur(8px);
             display: flex;
@@ -708,13 +816,10 @@
             visibility: hidden;
             transition: all 0.3s ease;
         }
-        .app-modal-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
+        .app-modal-overlay.show { opacity: 1; visibility: visible; }
         .app-modal-box {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid rgba(148, 163, 184, 0.2);
+            background: linear-gradient(145deg, #1e1b4b, #0f172a);
+            border: 1px solid rgba(192, 132, 252, 0.3);
             border-radius: 26px;
             max-width: 380px;
             width: 100%;
@@ -722,8 +827,7 @@
             text-align: center;
             position: relative;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-            transform: scale(0.9);
-            transition: transform 0.3s ease;
+            color: #f8fafc;
         }
         .app-modal-box.privacy-box {
             max-width: 540px;
@@ -731,14 +835,13 @@
             max-height: 82vh;
             overflow-y: auto;
         }
-        .app-modal-overlay.show .app-modal-box { transform: scale(1); }
         .modal-close-btn {
             position: absolute;
             top: 14px;
             right: 16px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.1);
             border: none;
-            color: #cbd5e1;
+            color: #fff;
             font-size: 1.4rem;
             width: 34px;
             height: 34px;
@@ -746,18 +849,14 @@
             cursor: pointer;
             line-height: 1;
         }
-        .modal-close-btn:hover {
-            background: rgba(239, 68, 68, 0.25);
-            color: #fff;
-        }
         .modal-logo {
             width: 84px;
             height: 84px;
             border-radius: 50%;
             object-fit: cover;
             margin-bottom: 14px;
-            border: 3px solid rgba(34, 197, 94, 0.5);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+            border: 3px solid #c084fc;
+            box-shadow: 0 10px 25px rgba(161, 36, 211, 0.45);
         }
         .modal-price-badge {
             display: inline-block;
@@ -770,42 +869,28 @@
             font-weight: 600;
             margin-bottom: 14px;
         }
-        .app-modal-box h3 {
-            font-size: 1.35rem;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        .app-modal-box p {
-            font-size: 0.92rem;
-            color: #94a3b8;
-            margin-bottom: 18px;
-        }
+        .app-modal-box h3 { font-size: 1.35rem; color: #fff; margin-bottom: 8px; }
+        .app-modal-box p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 18px; }
         .modal-btn-download {
             display: block;
             width: 100%;
-            background: #22c55e;
-            color: #052e16;
+            background: linear-gradient(135deg, #A124D3, #5A1291);
+            color: #ffffff;
             font-weight: 700;
             font-size: 1.05rem;
             padding: 14px 20px;
             border-radius: 14px;
             text-decoration: none;
             margin-bottom: 10px;
-            transition: background 0.2s ease;
-        }
-        .modal-btn-download:hover {
-            background: #16a34a;
-            color: #fff;
         }
         .modal-btn-later {
             background: transparent;
             border: none;
-            color: #94a3b8;
+            color: #cbd5e1;
             font-size: 0.9rem;
             cursor: pointer;
             padding: 6px;
         }
-        .modal-btn-later:hover { color: #fff; }
     </style>
 </head>
 <body>
@@ -815,7 +900,11 @@
                 <img src="logo.png" alt="Kaobrung Rchahmung Logo">
                 <div>Kaobrung <span>Rchahmung</span></div>
             </div>
-            <div class="nav-badge">v1.0 Official</div>
+            <div class="nav-controls">
+                <button class="nav-btn" id="langToggle" onclick="toggleLanguage()">🌐 EN | বাং</button>
+                <button class="nav-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️ Light</button>
+                <div class="nav-badge">v1.0 Official</div>
+            </div>
         </nav>
 
         <section class="hero">
@@ -829,18 +918,19 @@
 
             <img src="logo.png" alt="Kaobrung Rchahmung App Icon" class="hero-logo">
             <br>
-            <div class="pill">✨ Free & Offline Android App</div>
-            <h1>Kaobru Dictionary &<br>Gospel Songbook</h1>
-            <p class="subtitle">
+            <div class="pill" data-bn="✨ ফ্রি ও অফলাইন অ্যান্ড্রয়েড অ্যাপ" data-en="✨ Free & Offline Android App">✨ ফ্রি ও অফলাইন অ্যান্ড্রয়েড অ্যাপ</div>
+            <h1>Kaobrung Rchahmung —<br>Kaobru Dictionary & Songbook</h1>
+            <p class="subtitle"
+               data-bn="উসই ও ককবরক কমিউনিটির জন্য তৈরি একটি সম্পূর্ণ ফ্রি এবং অফলাইন-বান্ধব অ্যান্ড্রয়েড অ্যাপ। সহজে শব্দ খুঁজুন, গানের লিরিক্স পড়ুন এবং প্রজেক্টরে প্রেজেন্ট করুন।"
+               data-en="An offline-friendly Android app built for the Usoi & Kokborok community. Easily search words, read gospel lyrics, and project songs live with Presenter Mode.">
                 উসই ও ককবরক কমিউনিটির জন্য তৈরি একটি সম্পূর্ণ ফ্রি এবং অফলাইন-বান্ধব অ্যান্ড্রয়েড অ্যাপ। সহজে শব্দ খুঁজুন, গানের লিরিক্স পড়ুন এবং প্রজেক্টরে প্রেজেন্ট করুন।
             </p>
             
             <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/download/Kaobrung_rchahumung/Kaobrung.Dictionary.apk" class="btn-download">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Download APK (48.5 MB)
+                <span data-bn="Download APK (48.5 MB)" data-en="Download APK (48.5 MB)">Download APK (48.5 MB)</span>
             </a>
 
-            <!-- Point 1: Status Badges -->
             <div class="meta-info">
                 <span class="stat-badge">📚 1,200+ Words</span>
                 <span class="stat-badge">📥 500+ Downloads</span>
@@ -849,9 +939,11 @@
             </div>
         </section>
 
-        <!-- Point 2: Clickable Screenshots Gallery with Lightbox -->
-        <h2 class="section-title">📱 অ্যাপের স্ক্রিনশট</h2>
-        <p style="text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: -22px; margin-bottom: 18px;">বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন</p>
+        <!-- Clickable Screenshots Gallery -->
+        <h2 class="section-title" data-bn="📱 অ্যাপের স্ক্রিনশট" data-en="📱 App Screenshots">📱 অ্যাপের স্ক্রিনশট</h2>
+        <p style="text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: -22px; margin-bottom: 18px;"
+           data-bn="বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন"
+           data-en="Tap or click any screenshot to view full size">বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন</p>
         <div class="screenshots">
             <div class="shot-card" onclick="openLightbox('home.jpg', 'Home Screen')">
                 <img src="home.jpg" alt="Home Screen">
@@ -879,64 +971,107 @@
             </div>
         </div>
 
-        <h2 class="section-title">প্রধান ফিচারসমূহ</h2>
+        <!-- Kaubru Music Series Video Gallery -->
+        <h2 class="section-title" data-bn="🎬 Kaubru Music Series (ভিডিও গ্যালারি)" data-en="🎬 Kaubru Music Series (Video Gallery)">🎬 Kaubru Music Series (ভিডিও গ্যালারি)</h2>
+        <div class="video-grid">
+            <div class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/UN3fUIgoJ-8" title="Kaubru Music Series Video 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/HZo8fKJDCrk" title="Kaubru Music Series Video 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="video-card">
+                <div class="video-frame">
+                    <iframe src="https://www.youtube.com/embed/L5usqLbykBA" title="Kaubru Music Series Video 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title" data-bn="প্রধান ফিচারসমূহ" data-en="Key Features">প্রধান ফিচারসমূহ</h2>
         <div class="grid">
             <div class="card">
                 <div class="icon">📖</div>
                 <h3>Kaobru Dictionary</h3>
-                <p>খুব সহজে ও দ্রুত উসই-বাংলা-ইংরেজি শব্দ এবং তার অর্থ খুঁজে পাওয়ার আধুনিক ডিকশনারি।</p>
+                <p data-bn="খুব সহজে ও দ্রুত উসই-বাংলা-ইংরেজি শব্দ এবং তার অর্থ খুঁজে পাওয়ার আধুনিক ডিকশনারি।"
+                   data-en="Fast, modern offline dictionary to search Usoi, Bangla, and English words and meanings.">খুব সহজে ও দ্রুত উসই-বাংলা-ইংরেজি শব্দ এবং তার অর্থ খুঁজে পাওয়ার আধুনিক ডিকশনারি।</p>
             </div>
             <div class="card">
                 <div class="icon">🎵</div>
                 <h3>Gospel Lyrics Songbook</h3>
-                <p>সব গানের লিরিক্স এবং পছন্দের গানগুলো আলাদা করে সেভ রাখার জন্য Favorite List সুবিধা।</p>
+                <p data-bn="সব গানের লিরিক্স এবং পছন্দের গানগুলো আলাদা করে সেভ রাখার জন্য Favorite List সুবিধা।"
+                   data-en="Complete gospel song lyrics with a Favorite List to save your most-used songs.">সব গানের লিরিক্স এবং পছন্দের গানগুলো আলাদা করে সেভ রাখার জন্য Favorite List সুবিধা।</p>
             </div>
             <div class="card">
                 <div class="icon">💡</div>
-                <h3>Daily Word</h3>
-                <p>প্রতিদিন নতুন ৫টি শব্দ শেখার মাধ্যমে নিজের শব্দভাণ্ডার সমৃদ্ধ করার সুবিধা।</p>
+                <h3>Daily Word & Verse</h3>
+                <p data-bn="প্রতিদিন নতুন ৫টি শব্দ এবং দিনে ২ বার পবিত্র বাইবেলের পদ নোটিফিকেশন।"
+                   data-en="Learn 5 new vocabulary words daily plus twice-daily Bible verse notifications.">প্রতিদিন নতুন ৫টি শব্দ এবং দিনে ২ বার পবিত্র বাইবেলের পদ নোটিফিকেশন।</p>
             </div>
             <div class="card">
                 <div class="icon">🖥️</div>
                 <h3>Presenter Mode</h3>
-                <p>ডেস্কটপের সাথে ওয়াই-ফাই কানেক্ট করে প্রজেক্টরে সরাসরি গানের লিরিক্স দেখানোর ব্যবস্থা।</p>
+                <p data-bn="ডেস্কটপের সাথে ওয়াই-ফাই কানেক্ট করে প্রজেক্টরে সরাসরি গানের লিরিক্স দেখানোর ব্যবস্থা।"
+                   data-en="Connect your phone to a desktop over Wi-Fi and project lyrics live on big screens.">ডেস্কটপের সাথে ওয়াই-ফাই কানেক্ট করে প্রজেক্টরে সরাসরি গানের লিরিক্স দেখানোর ব্যবস্থা।</p>
             </div>
             <div class="card">
                 <div class="icon">▶️</div>
                 <h3>Kaubru Music Series</h3>
-                <p>অ্যাপের ভেতর থেকেই সরাসরি ইউটিউব ভিডিও দেখার সুবিধা।</p>
+                <p data-bn="অ্যাপের ভেতর থেকেই সরাসরি ইউটিউব ভিডিও দেখার সুবিধা।"
+                   data-en="Watch Kaubru Music Series YouTube videos directly inside the app.">অ্যাপের ভেতর থেকেই সরাসরি ইউটিউব ভিডিও দেখার সুবিধা।</p>
             </div>
             <div class="card">
                 <div class="icon">⚡</div>
                 <h3>Offline Ready</h3>
-                <p>প্রথমবার অ্যাডমিন অ্যাপ্রুভাল সম্পন্ন হলে ইন্টারনেট ছাড়াই যেকোনো জায়গায় ব্যবহার করা যায়।</p>
+                <p data-bn="প্রথমবার অ্যাডমিন অ্যাপ্রুভাল সম্পন্ন হলে ইন্টারনেট ছাড়াই যেকোনো জায়গায় ব্যবহার করা যায়।"
+                   data-en="Works completely offline anywhere after one-time initial admin activation.">প্রথমবার অ্যাডমিন অ্যাপ্রুভাল সম্পন্ন হলে ইন্টারনেট ছাড়াই যেকোনো জায়গায় ব্যবহার করা যায়।</p>
             </div>
         </div>
 
         <section class="steps">
-            <h2 style="margin-bottom: 24px; font-size: 1.5rem;">📲 কীভাবে ইনস্টল করবেন?</h2>
+            <h2 style="margin-bottom: 24px; font-size: 1.5rem;" data-bn="📲 কীভাবে ইনস্টল করবেন?" data-en="📲 How to Install?">📲 কীভাবে ইনস্টল করবেন?</h2>
             <div class="step-item">
                 <div class="step-num">1</div>
-                <div>উপরের সবুজ <b>Download APK</b> বাটনে ক্লিক করে ফাইলটি ফোনে ডাউনলোড করুন।</div>
+                <div data-bn="উপরের বা নিচের <b>Download</b> বাটনে ক্লিক করে APK ফাইলটি ফোনে ডাউনলোড করুন।"
+                     data-en="Click the <b>Download</b> button above or below to save the APK file.">উপরের বা নিচের <b>Download</b> বাটনে ক্লিক করে APK ফাইলটি ফোনে ডাউনলোড করুন।</div>
             </div>
             <div class="step-item">
                 <div class="step-num">2</div>
-                <div>ডাউনলোড শেষ হলে <code>Kaobrung.Dictionary.apk</code> ফাইলটিতে ট্যাপ করুন।</div>
+                <div data-bn="ডাউনলোড শেষ হলে <code>Kaobrung.Dictionary.apk</code> ফাইলটিতে ট্যাপ করুন।"
+                     data-en="Once downloaded, tap on the <code>Kaobrung.Dictionary.apk</code> file.">ডাউনলোড শেষ হলে <code>Kaobrung.Dictionary.apk</code> ফাইলটিতে ট্যাপ করুন।</div>
             </div>
             <div class="step-item">
                 <div class="step-num">3</div>
-                <div>আপনার ফোনে <b>"Install unknown apps"</b> পারমিশন চাইলে সেটি <b>Allow</b> করে দিন।</div>
+                <div data-bn="আপনার ফোনে <b>Install unknown apps</b> পারমিশন চাইলে সেটি <b>Allow</b> করে দিন।"
+                     data-en="If prompted, allow <b>Install unknown apps</b> permission in your phone settings.">আপনার ফোনে <b>Install unknown apps</b> পারমিশন চাইলে সেটি <b>Allow</b> করে দিন।</div>
             </div>
             <div class="step-item">
                 <div class="step-num">4</div>
-                <div>ইনস্টল সম্পন্ন হলে অ্যাপটি ওপেন করুন। (প্রথমবার ব্যবহারের জন্য অ্যাডমিন অ্যাপ্রুভাল প্রয়োজন হতে পারে।)</div>
+                <div data-bn="ইনস্টল সম্পন্ন হলে অ্যাপটি ওপেন করুন। (প্রথমবার ব্যবহারের জন্য অ্যাডমিন অ্যাপ্রুভাল প্রয়োজন হতে পারে।)"
+                     data-en="Open the app after installation. (One-time admin approval is required for activation.)">ইনস্টল সম্পন্ন হলে অ্যাপটি ওপেন করুন। (প্রথমবার ব্যবহারের জন্য অ্যাডমিন অ্যাপ্রুভাল প্রয়োজন হতে পারে।)</div>
             </div>
         </section>
 
-        <!-- Point 4: QR Code Download Card with App Logo in Center -->
+        <!-- Latest Version Download Section -->
+        <section class="latest-release-box" id="latest-version">
+            <h2 style="font-size: 1.55rem; margin-bottom: 6px;" data-bn="🚀 সর্বশেষ ভার্সন (Latest Version)" data-en="🚀 Latest Version Download">🚀 সর্বশেষ ভার্সন (Latest Version)</h2>
+            <p style="color: var(--muted); font-size: 0.95rem;"
+               data-bn="আপডেটেড ফিচার ও নতুন গানসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।"
+               data-en="Download the most recent updated APK with new features, words, and bug fixes here.">আপডেটেড ফিচার ও নতুন গানসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।</p>
+            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/download/Kaobrung_rchahumung/Kaobrung.Dictionary.apk" class="btn-latest-version">
+                <span data-bn="⬇ সর্বশেষ ভার্সন ডাউনলোড করুন" data-en="⬇ Download Latest Version">⬇ সর্বশেষ ভার্সন ডাউনলোড করুন</span>
+            </a>
+        </section>
+
+        <!-- QR Code Download Card with App Logo in Center -->
         <section class="qr-section">
-            <h2 style="font-size: 1.55rem; margin-bottom: 6px;">📷 মোবাইলে স্ক্যান করে ডাউনলোড করুন</h2>
-            <p style="color: var(--muted); font-size: 0.94rem;">কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।</p>
+            <h2 style="font-size: 1.55rem; margin-bottom: 6px;" data-bn="📷 মোবাইলে স্ক্যান করে ডাউনলোড করুন" data-en="📷 Scan to Download on Mobile">📷 মোবাইলে স্ক্যান করে ডাউনলোড করুন</h2>
+            <p style="color: var(--muted); font-size: 0.94rem;"
+               data-bn="কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।"
+               data-en="Viewing on a PC? Scan this QR code with your phone camera to open the download page directly.">কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।</p>
             <div class="qr-wrapper">
                 <img class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&margin=0&data=https://tripuragrana.github.io/Kaobrung-Rchahmung-App/" alt="Download QR Code">
                 <img class="qr-center-logo" src="logo.png" alt="Kaobrung Logo">
@@ -946,8 +1081,10 @@
 
         <!-- bKash / Nagad Payment & Activation Guide -->
         <section class="payment-card" id="payment">
-            <h2 style="font-size: 1.6rem; margin-bottom: 8px;">💳 পেমেন্ট ও অ্যাক্টিভেশন গাইড (মাত্র ১০০৳)</h2>
-            <p style="color: var(--muted); font-size: 0.96rem;">অ্যাপটির শুভেচ্ছা ফি মাত্র <b>১০০ টাকা (এককালীন)</b>। একবার অ্যাক্টিভেট করলে সারাজীবন ফ্রি ও অফলাইনে ব্যবহার করতে পারবেন।</p>
+            <h2 style="font-size: 1.6rem; margin-bottom: 8px;" data-bn="💳 পেমেন্ট ও অ্যাক্টিভেশন গাইড (মাত্র ১০০৳)" data-en="💳 Payment & Activation Guide (100 BDT)">💳 পেমেন্ট ও অ্যাক্টিভেশন গাইড (মাত্র ১০০৳)</h2>
+            <p style="color: var(--muted); font-size: 0.96rem;"
+               data-bn="অ্যাপটির শুভেচ্ছা ফি মাত্র <b>১০০ টাকা (এককালীন)</b>। একবার অ্যাক্টিভেট করলে সারাজীবন ফ্রি ও অফলাইনে ব্যবহার করতে পারবেন।"
+               data-en="One-time welcome fee is only <b>100 BDT</b>. Activate once and enjoy lifetime offline access.">অ্যাপটির শুভেচ্ছা ফি মাত্র <b>১০০ টাকা (এককালীন)</b>। একবার অ্যাক্টিভেট করলে সারাজীবন ফ্রি ও অফলাইনে ব্যবহার করতে পারবেন।</p>
 
             <div class="pay-grid">
                 <div class="pay-box bkash">
@@ -966,17 +1103,19 @@
                 </div>
             </div>
 
-            <div class="pay-note">
-                <b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> এবং অ্যাপে দেখানো আপনার নাম/আইডি নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।
+            <div class="pay-note"
+                 data-bn="<b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।"
+                 data-en="<b>How to activate:</b> Send 100 BDT via <b>Send Money</b> to either number above (write your name as reference). Send the <b>screenshot</b> or <b>Transaction ID</b> on WhatsApp below for quick activation.">
+                <b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।
             </div>
 
             <a href="https://wa.me/8801575449260?text=Hello%2C%20I%20want%20to%20activate%20Kaobrung%20Rchahmung%20App.%20Here%20is%20my%20payment%20details%3A" target="_blank" class="pay-wa-btn">
-                💬 WhatsApp-এ পেমেন্ট স্ক্রিনশট পাঠান
+                <span data-bn="💬 WhatsApp-এ পেমেন্ট স্ক্রিনশট পাঠান" data-en="💬 Send Payment Screenshot on WhatsApp">💬 WhatsApp-এ পেমেন্ট স্ক্রিনশট পাঠান</span>
             </a>
         </section>
 
-        <!-- Point 5: User Testimonials / Reviews -->
-        <h2 class="section-title">⭐ ব্যবহারকারীদের মতামত</h2>
+        <!-- User Testimonials -->
+        <h2 class="section-title" data-bn="⭐ ব্যবহারকারীদের মতামত" data-en="⭐ User Reviews">⭐ ব্যবহারকারীদের মতামত</h2>
         <div class="grid">
             <div class="review-card">
                 <div class="stars">★★★★★</div>
@@ -995,8 +1134,8 @@
             </div>
         </div>
 
-        <!-- Point 6: What's New / Changelog -->
-        <h2 class="section-title">🆕 নতুন কী আছে (Changelog)</h2>
+        <!-- Changelog -->
+        <h2 class="section-title" data-bn="🆕 নতুন কী আছে (Changelog)" data-en="🆕 What's New (Changelog)">🆕 নতুন কী আছে (Changelog)</h2>
         <div class="changelog-card">
             <div class="changelog-header">
                 <span class="changelog-ver">Version 1.0 (Official Release)</span>
@@ -1012,7 +1151,7 @@
         </div>
 
         <!-- FAQ Section -->
-        <h2 class="section-title">❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
+        <h2 class="section-title" data-bn="❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)" data-en="❓ Frequently Asked Questions">❓ সচরাচর জিজ্ঞাসিত প্রশ্ন (FAQ)</h2>
         <div class="faq-list">
             <details class="faq-item">
                 <summary>১০০ টাকা কি প্রতি মাসে দিতে হবে?</summary>
@@ -1029,7 +1168,7 @@
             <details class="faq-item">
                 <summary>ইনস্টল করার সময় Play Protect Warning দেখালে কী করব?</summary>
                 <div class="faq-answer">
-                    অ্যাপটি Google Play Store-এর বাইরে থেকে সরাসরি APK হিসেবে ডাউনলোড করার কারণে অনেক ফোনে এই সতর্কবার্তা দেখায়। এটি সম্পূর্ণ নিরাপদ—ওয়ার্নিং এলে <b>"More details"</b>-এ ট্যাপ করে <b>"Install anyway"</b> সিলেক্ট করলেই সহজে ইনস্টল হয়ে যাবে।
+                    অ্যাপটি Google Play Store-এর বাইরে থেকে সরাসরি APK হিসেবে ডাউনলোড করার কারণে অনেক ফোনে এই সতর্কবার্তা দেখায়। এটি নিরাপদ—ওয়ার্নিং এলে <b>"More details"</b>-এ ট্যাপ করে <b>"Install anyway"</b> সিলেক্ট করলেই ইনস্টল হয়ে যাবে।
                 </div>
             </details>
             <details class="faq-item">
@@ -1040,7 +1179,6 @@
             </details>
         </div>
 
-        <!-- Point 7: Footer with Direct Call & Privacy Policy -->
         <footer>
             <div class="footer-links">
                 <a href="tel:+8801600835100">📞 সরাসরি কল: 01600835100</a>
@@ -1064,7 +1202,7 @@
         <div id="lightboxCaption" class="lightbox-caption"></div>
     </div>
 
-    <!-- App Download Popup HTML -->
+    <!-- App Download Popup -->
     <div id="appPopup" class="app-modal-overlay">
         <div class="app-modal-box">
             <button class="modal-close-btn" onclick="closeAppPopup()" aria-label="Close">&times;</button>
@@ -1103,11 +1241,9 @@
                 }, 800);
             }
         });
-
         function closeAppPopup() {
             document.getElementById('appPopup').classList.remove('show');
         }
-
         document.getElementById('appPopup').addEventListener('click', function(e) {
             if (e.target === this) closeAppPopup();
         });
@@ -1118,9 +1254,7 @@
             navigator.clipboard.writeText(num).then(function() {
                 const original = btn.innerText;
                 btn.innerText = 'Copied!';
-                setTimeout(function() {
-                    btn.innerText = original;
-                }, 1800);
+                setTimeout(function() { btn.innerText = original; }, 1800);
             });
         }
 
@@ -1130,7 +1264,6 @@
             document.getElementById('lightboxCaption').innerText = caption;
             document.getElementById('lightbox').classList.add('show');
         }
-
         function closeLightbox(e) {
             if (!e || e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
                 document.getElementById('lightbox').classList.remove('show');
@@ -1141,9 +1274,31 @@
         function openPrivacyModal() {
             document.getElementById('privacyModal').classList.add('show');
         }
-
         function closePrivacyModal() {
             document.getElementById('privacyModal').classList.remove('show');
+        }
+
+        // Dark / Light Mode Toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeToggle');
+            if (html.getAttribute('data-theme') === 'light') {
+                html.setAttribute('data-theme', 'dark');
+                btn.innerText = '☀️ Light';
+            } else {
+                html.setAttribute('data-theme', 'light');
+                btn.innerText = '🌙 Dark';
+            }
+        }
+
+        // Bangla / English Language Toggle
+        let currentLang = 'bn';
+        function toggleLanguage() {
+            currentLang = currentLang === 'bn' ? 'en' : 'bn';
+            document.getElementById('langToggle').innerText = currentLang === 'bn' ? '🌐 EN | বাং' : '🌐 বাং | EN';
+            document.querySelectorAll('[data-bn]').forEach(function(el) {
+                el.innerHTML = el.getAttribute('data-' + currentLang);
+            });
         }
     </script>
 </body>
