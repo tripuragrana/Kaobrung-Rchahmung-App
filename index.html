@@ -7,7 +7,7 @@
     <title>Kaobrung Rchahmung — Kaobru Dictionary & Songbook</title>
     <!-- SEO Meta Tags -->
     <meta name="description" content="Download Kaobrung Rchahmung App - Official Kaobru (Kokborok/Usoi) Dictionary, Gospel Lyrics Songbook & Presenter Mode Android App.">
-    <meta name="keywords" content="Kaobrung rchahmung app, Kaobrung Rchahmung, Kaobru Dictionary, Kokborok Dictionary, Usoi Dictionary, Gospel Songbook APK, Grana Tripura">
+    <meta name="keywords" content="Kaobrung rchahmung app, Kaobrung Rchahmung, Kaobru Dictionary, Kokborok Dictionary, Usoi Dictionary, Gospel Songbook APK, Grana Tripura, Tripura, Dictionary, Lyrics, Gospel lyrics songbook, Uchoi, Ucoi community, Usoi,">
     <meta name="author" content="Grana Tripura">
 
     <!-- Social Media Share Preview (Open Graph) -->
@@ -123,6 +123,19 @@
             border-color: var(--accent);
             transform: translateY(-1px);
         }
+        .btn-share-nav {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: #fff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s ease;
+        }
+        .btn-share-nav:hover { transform: translateY(-1px); }
         .nav-badge {
             font-size: 0.82rem;
             font-weight: 700;
@@ -821,7 +834,7 @@
             background: linear-gradient(145deg, #1e1b4b, #0f172a);
             border: 1px solid rgba(192, 132, 252, 0.3);
             border-radius: 26px;
-            max-width: 380px;
+            max-width: 390px;
             width: 100%;
             padding: 32px 24px;
             text-align: center;
@@ -891,6 +904,72 @@
             cursor: pointer;
             padding: 6px;
         }
+
+        /* Share Post Card Modal Styles */
+        .share-post-card {
+            background: linear-gradient(145deg, #1e1b4b, #3b0764);
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            border-radius: 18px;
+            padding: 18px;
+            margin: 14px 0 18px;
+            text-align: left;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        .share-card-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .share-card-top img {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid #c084fc;
+        }
+        .share-card-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+        .share-card-sub {
+            font-size: 0.78rem;
+            color: #c084fc;
+            font-weight: 600;
+        }
+        .share-card-desc {
+            font-size: 0.86rem;
+            color: #e2e8f0;
+            margin-bottom: 8px;
+        }
+        .share-card-link {
+            font-size: 0.78rem;
+            color: #38bdf8;
+            word-break: break-all;
+        }
+        .share-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .share-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 11px 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            font-family: inherit;
+            color: #fff;
+        }
+        .share-btn.native { background: linear-gradient(135deg, #A124D3, #5A1291); grid-column: span 2; }
+        .share-btn.fb { background: #1877F2; }
+        .share-btn.wa { background: #25D366; color: #052e16; }
+        .share-btn.copy { background: rgba(255,255,255,0.12); grid-column: span 2; }
     </style>
 </head>
 <body>
@@ -901,6 +980,7 @@
                 <div>Kaobrung <span>Rchahmung</span></div>
             </div>
             <div class="nav-controls">
+                <button class="btn-share-nav" onclick="openShareModal()">🔗 Share App</button>
                 <button class="nav-btn" id="langToggle" onclick="toggleLanguage()">🌐 EN | বাং</button>
                 <button class="nav-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️ Light</button>
                 <div class="nav-badge">v1.0 Official</div>
@@ -1183,6 +1263,8 @@
             <div class="footer-links">
                 <a href="tel:+8801600835100">📞 সরাসরি কল: 01600835100</a>
                 <a href="https://wa.me/8801575449260" target="_blank">💬 WhatsApp: 01575449260</a>
+                <a href="https://web.facebook.com/granatripura.gt" target="_blank">📘 Facebook Page</a>
+                <a href="https://web.facebook.com/groups/cyaofficialgroup" target="_blank">👥 Facebook Group</a>
                 <button onclick="openPrivacyModal()">🔒 Privacy Policy</button>
             </div>
             <p>Developed with ❤️ by <b>Grana Tripura</b> • © 2026 Kaobrung Rchahmung</p>
@@ -1214,6 +1296,31 @@
                 ⬇ Download APK (48.5 MB)
             </a>
             <button class="modal-btn-later" onclick="closeAppPopup()">পরে দেখব (Continue to Website)</button>
+        </div>
+    </div>
+
+    <!-- Share Post Card Modal -->
+    <div id="shareModal" class="app-modal-overlay" onclick="if(event.target === this) closeShareModal()">
+        <div class="app-modal-box">
+            <button class="modal-close-btn" onclick="closeShareModal()" aria-label="Close">&times;</button>
+            <h3>🔗 অ্যাপটি শেয়ার করুন</h3>
+            <div class="share-post-card">
+                <div class="share-card-top">
+                    <img src="logo.png" alt="Kaobrung Rchahmung">
+                    <div>
+                        <div class="share-card-title">Kaobrung Rchahmung</div>
+                        <div class="share-card-sub">Kaobru Dictionary & Songbook</div>
+                    </div>
+                </div>
+                <div class="share-card-desc">উসই ও ককবরক কমিউনিটির জন্য অফলাইন ডিকশনারি, গসপেল গানের লিরিক্স ও প্রেজেন্টার মোড! মাত্র ১০০ টাকা (সারাজীবন ফ্রি)।</div>
+                <div class="share-card-link">https://tripuragrana.github.io/Kaobrung-Rchahmung-App/</div>
+            </div>
+            <div class="share-actions">
+                <button class="share-btn native" onclick="nativeShareApp()">📤 সরাসরি শেয়ার করুন (Share Post)</button>
+                <a class="share-btn fb" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://tripuragrana.github.io/Kaobrung-Rchahmung-App/">Facebook</a>
+                <a class="share-btn wa" target="_blank" href="https://wa.me/?text=Kaobrung%20Rchahmung%20App%20-%20Kaobru%20Dictionary%20%26%20Gospel%20Songbook%20%28Offline%20%26%20Presenter%20Mode%29%0A%0A%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%B2%E0%A6%BF%E0%A6%82%E0%A6%95%3A%20https%3A%2F%2Ftripuragrana.github.io%2FKaobrung-Rchahmung-App%2F">WhatsApp</a>
+                <button class="share-btn copy" id="copyShareBtn" onclick="copySharePost()">📋 লিংক ও ক্যাপশন কপি করুন</button>
+            </div>
         </div>
     </div>
 
@@ -1276,6 +1383,36 @@
         }
         function closePrivacyModal() {
             document.getElementById('privacyModal').classList.remove('show');
+        }
+
+        // Share Post Card Functions
+        function openShareModal() {
+            document.getElementById('shareModal').classList.add('show');
+        }
+        function closeShareModal() {
+            document.getElementById('shareModal').classList.remove('show');
+        }
+        const shareData = {
+            title: 'Kaobrung Rchahmung — Kaobru Dictionary & Songbook',
+            text: 'উসই ও ককবরক কমিউনিটির জন্য অফলাইন ডিকশনারি, গসপেল গানের লিরিক্স ও প্রেজেন্টার মোড অ্যাপ! (এককালীন ১০০৳ — সারাজীবন ফ্রি)',
+            url: 'https://tripuragrana.github.io/Kaobrung-Rchahmung-App/'
+        };
+        async function nativeShareApp() {
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) { /* user cancelled */ }
+            } else {
+                copySharePost();
+            }
+        }
+        function copySharePost() {
+            const fullText = shareData.title + '\n' + shareData.text + '\nডাউনলোড লিংক: ' + shareData.url;
+            navigator.clipboard.writeText(fullText).then(function() {
+                const btn = document.getElementById('copyShareBtn');
+                btn.innerText = '✅ কপি হয়েছে!';
+                setTimeout(() => { btn.innerText = '📋 লিংক ও ক্যাপশন কপি করুন'; }, 2000);
+            });
         }
 
         // Dark / Light Mode Toggle
