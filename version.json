@@ -1,6 +1,6 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1",
+  "versionCode": 3,
+  "versionName": "1.2",
   "apkUrl": "https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/latest/download/Kaobrung.Rchahmung.apk",
   "notes": "In-App Auto-Update ফিচার এবং পারফরম্যান্স উন্নতি যুক্ত করা হয়েছে।",
   "forceUpdate": false
