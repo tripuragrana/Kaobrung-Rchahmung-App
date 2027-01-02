@@ -4,20 +4,58 @@
     <meta name="google-site-verification" content="DEu3Rbo7NEQ3EdxV6o7Mm-CzTxijsNruqrGyilaeo8w" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kaobrung Rchahmung — Kaobru Dictionary & Songbook</title>
-    <!-- SEO Meta Tags -->
-    <meta name="description" content="Download Kaobrung Rchahmung App - Official Kaobru (Kokborok/Usoi) Dictionary, Gospel Lyrics Songbook & Presenter Mode Android App.">
-    <meta name="keywords" content="Kaobrung rchahmung app, Kaobrung Rchahmung, Kaobru Dictionary, Kokborok Dictionary, Usoi Dictionary, Gospel Songbook APK, Grana Tripura, Tripura, Dictionary, Lyrics, Gospel lyrics songbook, Uchoi, Ucoi community, Usoi,">
-    <meta name="author" content="Grana Tripura">
 
-    <!-- Social Media Share Preview (Open Graph) -->
+    <!-- Primary SEO Meta Tags -->
+    <title>Kaobrung Rchahmung — Kaobru Dictionary & Songbook (v1.1)</title>
+    <meta name="title" content="Kaobrung Rchahmung — Kaobru Dictionary & Songbook (v1.1)">
+    <meta name="description" content="Download Kaobrung Rchahmung App (v1.1) - Official Offline Kaobru (Kokborok/Usoi) Dictionary, Gospel Lyrics Songbook, Daily Bible Verse & Presenter Mode Android App.">
+    <meta name="keywords" content="Kaobrung rchahmung app, Kaobrung Rchahmung, Kaobru Dictionary, Kokborok Dictionary, Usoi Dictionary, Gospel Songbook APK, Grana Tripura, Tripura, Dictionary, Lyrics, Gospel lyrics songbook, Uchoi, Ucoi community, Usoi">
+    <meta name="author" content="Grana Tripura">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English, Bengali, Kokborok">
+    <meta name="theme-color" content="#A124D3">
+    <link rel="canonical" href="https://tripuragrana.github.io/Kaobrung-Rchahmung-App/">
+
+    <!-- Social Media Share Preview (Open Graph / Facebook / WhatsApp) -->
+    <meta property="og:site_name" content="Kaobrung Rchahmung">
     <meta property="og:title" content="Kaobrung Rchahmung App — Kaobru Dictionary & Songbook">
-    <meta property="og:description" content="উসই ও ককবরক কমিউনিটির জন্য তৈরি ফ্রি ও অফলাইন ডিকশনারি এবং গসপেল গানের বই।">
+    <meta property="og:description" content="উসই ও ককবরক কমিউনিটির জন্য তৈরি অফলাইন ডিকশনারি, গসপেল গানের বই ও প্রেজেন্টার মোড। সর্বশেষ v1.1 APK ডাউনলোড করুন।">
     <meta property="og:image" content="https://tripuragrana.github.io/Kaobrung-Rchahmung-App/logo.png">
     <meta property="og:url" content="https://tripuragrana.github.io/Kaobrung-Rchahmung-App/">
     <meta property="og:type" content="website">
 
+    <!-- Twitter Card Preview -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://tripuragrana.github.io/Kaobrung-Rchahmung-App/">
+    <meta name="twitter:title" content="Kaobrung Rchahmung — Kaobru Dictionary & Songbook">
+    <meta name="twitter:description" content="Offline Kaobru (Kokborok/Usoi) Dictionary, Gospel Lyrics Songbook & Presenter Mode Android App.">
+    <meta name="twitter:image" content="https://tripuragrana.github.io/Kaobrung-Rchahmung-App/logo.png">
+
+    <!-- Structured Data (JSON-LD Schema for Google Rich Results) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Kaobrung Rchahmung",
+      "operatingSystem": "ANDROID",
+      "applicationCategory": "ReferenceApplication",
+      "softwareVersion": "1.1",
+      "downloadUrl": "https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/latest/download/Kaobrung.Rchahmung.apk",
+      "description": "Offline Kaobru (Kokborok/Usoi) Dictionary, Gospel Lyrics Songbook, Daily Bible Verse, and Wi-Fi Presenter Mode Android app.",
+      "author": {
+        "@type": "Person",
+        "name": "Grana Tripura"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "100",
+        "priceCurrency": "BDT"
+      }
+    }
+    </script>
+
     <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -983,7 +1021,7 @@
                 <button class="btn-share-nav" onclick="openShareModal()">🔗 Share App</button>
                 <button class="nav-btn" id="langToggle" onclick="toggleLanguage()">🌐 EN | বাং</button>
                 <button class="nav-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Toggle Theme">☀️ Light</button>
-                <div class="nav-badge">v1.0 Official</div>
+                <div class="nav-badge" id="navVersionBadge">v1.1 Official</div>
             </div>
         </nav>
 
@@ -1006,47 +1044,47 @@
                 উসই ও ককবরক কমিউনিটির জন্য তৈরি একটি সম্পূর্ণ ফ্রি এবং অফলাইন-বান্ধব অ্যান্ড্রয়েড অ্যাপ। সহজে শব্দ খুঁজুন, গানের লিরিক্স পড়ুন এবং প্রজেক্টরে প্রেজেন্ট করুন।
             </p>
             
-            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/download/Kaobrung_rchahumung/Kaobrung.Dictionary.apk" class="btn-download">
+            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/latest/download/Kaobrung.Rchahmung.apk" class="btn-download" download>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                <span data-bn="Download APK (48.5 MB)" data-en="Download APK (48.5 MB)">Download APK (48.5 MB)</span>
+                <span data-bn="Download APK (42.25 MB)" data-en="Download APK (42.25 MB)">Download APK (42.25 MB)</span>
             </a>
 
             <div class="meta-info">
                 <span class="stat-badge">📚 1,200+ Words</span>
                 <span class="stat-badge">📥 500+ Downloads</span>
                 <span class="stat-badge">📱 Android 7.0+</span>
-                <span class="stat-badge">🌐 Offline Ready</span>
+                <span class="stat-badge">🔄 Auto-Update Ready</span>
             </div>
         </section>
 
         <!-- Clickable Screenshots Gallery -->
         <h2 class="section-title" data-bn="📱 অ্যাপের স্ক্রিনশট" data-en="📱 App Screenshots">📱 অ্যাপের স্ক্রিনশট</h2>
         <p style="text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: -22px; margin-bottom: 18px;"
-           data-bn="বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন"
-           data-en="Tap or click any screenshot to view full size">বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন</p>
+           data-bn="বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন"
+           data-en="Tap or click any screenshot to view full size">বড় করে দেখতে যেকোনো ছবিতে ট্যাপ বা ক্লিক করুন</p>
         <div class="screenshots">
             <div class="shot-card" onclick="openLightbox('home.jpg', 'Home Screen')">
-                <img src="home.jpg" alt="Home Screen">
+                <img src="home.jpg" alt="Kaobrung Rchahmung Home Screen">
                 <div class="shot-label">Home Screen</div>
             </div>
             <div class="shot-card" onclick="openLightbox('Dictionary.png', 'Kaobru Dictionary')">
-                <img src="Dictionary.png" alt="Kaobru Dictionary">
+                <img src="Dictionary.png" alt="Kaobru Dictionary Screenshot">
                 <div class="shot-label">Dictionary</div>
             </div>
             <div class="shot-card" onclick="openLightbox('lyrics.png', 'Gospel Lyrics')">
-                <img src="lyrics.png" alt="Gospel Lyrics">
+                <img src="lyrics.png" alt="Gospel Lyrics Screenshot">
                 <div class="shot-label">Gospel Lyrics</div>
             </div>
             <div class="shot-card" onclick="openLightbox('presenter.png', 'Presenter Mode')">
-                <img src="presenter.png" alt="Presenter Mode">
+                <img src="presenter.png" alt="Presenter Mode Screenshot">
                 <div class="shot-label">Presenter Mode</div>
             </div>
             <div class="shot-card" onclick="openLightbox('Presenter%20on%20web.png', 'Presenter on Web')">
-                <img src="Presenter%20on%20web.png" alt="Presenter on Web">
+                <img src="Presenter%20on%20web.png" alt="Presenter on Web Screenshot">
                 <div class="shot-label">Presenter on Web</div>
             </div>
             <div class="shot-card" onclick="openLightbox('more%20feature%20control.png', 'Feature Control')">
-                <img src="more%20feature%20control.png" alt="More Feature Control">
+                <img src="more%20feature%20control.png" alt="More Feature Control Screenshot">
                 <div class="shot-label">Feature Control</div>
             </div>
         </div>
@@ -1105,9 +1143,9 @@
             </div>
             <div class="card">
                 <div class="icon">⚡</div>
-                <h3>Offline Ready</h3>
-                <p data-bn="প্রথমবার অ্যাডমিন অ্যাপ্রুভাল সম্পন্ন হলে ইন্টারনেট ছাড়াই যেকোনো জায়গায় ব্যবহার করা যায়।"
-                   data-en="Works completely offline anywhere after one-time initial admin activation.">প্রথমবার অ্যাডমিন অ্যাপ্রুভাল সম্পন্ন হলে ইন্টারনেট ছাড়াই যেকোনো জায়গায় ব্যবহার করা যায়।</p>
+                <h3>Offline & Auto-Update</h3>
+                <p data-bn="একবার অ্যাক্টিভেট করলে অফলাইনে চলবে এবং নতুন আপডেট এলেই অ্যাপের ভেতরেই আপডেট করা যাবে।"
+                   data-en="Works offline after activation and supports one-tap In-App Auto-Updates.">একবার অ্যাক্টিভেট করলে অফলাইনে চলবে এবং নতুন আপডেট এলেই অ্যাপের ভেতরেই আপডেট করা যাবে।</p>
             </div>
         </div>
 
@@ -1120,8 +1158,8 @@
             </div>
             <div class="step-item">
                 <div class="step-num">2</div>
-                <div data-bn="ডাউনলোড শেষ হলে <code>Kaobrung.Dictionary.apk</code> ফাইলটিতে ট্যাপ করুন।"
-                     data-en="Once downloaded, tap on the <code>Kaobrung.Dictionary.apk</code> file.">ডাউনলোড শেষ হলে <code>Kaobrung.Dictionary.apk</code> ফাইলটিতে ট্যাপ করুন।</div>
+                <div data-bn="ডাউনলোড শেষ হলে <code>Kaobrung.Rchahmung.apk</code> ফাইলটিতে ট্যাপ করুন।"
+                     data-en="Once downloaded, tap on the <code>Kaobrung.Rchahmung.apk</code> file.">ডাউনলোড শেষ হলে <code>Kaobrung.Rchahmung.apk</code> ফাইলটিতে ট্যাপ করুন।</div>
             </div>
             <div class="step-item">
                 <div class="step-num">3</div>
@@ -1139,10 +1177,10 @@
         <section class="latest-release-box" id="latest-version">
             <h2 style="font-size: 1.55rem; margin-bottom: 6px;" data-bn="🚀 সর্বশেষ ভার্সন (Latest Version)" data-en="🚀 Latest Version Download">🚀 সর্বশেষ ভার্সন (Latest Version)</h2>
             <p style="color: var(--muted); font-size: 0.95rem;"
-               data-bn="আপডেটেড ফিচার ও নতুন গানসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।"
-               data-en="Download the most recent updated APK with new features, words, and bug fixes here.">আপডেটেড ফিচার ও নতুন গানসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।</p>
-            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/download/Kaobrung_rchahumung/Kaobrung.Dictionary.apk" class="btn-latest-version">
-                <span data-bn="⬇ সর্বশেষ ভার্সন ডাউনলোড করুন" data-en="⬇ Download Latest Version">⬇ সর্বশেষ ভার্সন ডাউনলোড করুন</span>
+               data-bn="আপডেটেড ফিচার ও অটো-আপডেট সুবিধাসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।"
+               data-en="Download the most recent updated APK with new features, words, and auto-update support here.">আপডেটেড ফিচার ও অটো-আপডেট সুবিধাসহ অ্যাপের একদম সর্বশেষ APK ফাইলটি এখান থেকে ডাউনলোড করুন।</p>
+            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/latest/download/Kaobrung.Rchahmung.apk" class="btn-latest-version" download>
+                <span data-bn="⬇ সর্বশেষ ভার্সন ডাউনলোড করুন (v1.1)" data-en="⬇ Download Latest Version (v1.1)">⬇ সর্বশেষ ভার্সন ডাউনলোড করুন (v1.1)</span>
             </a>
         </section>
 
@@ -1150,8 +1188,8 @@
         <section class="qr-section">
             <h2 style="font-size: 1.55rem; margin-bottom: 6px;" data-bn="📷 মোবাইলে স্ক্যান করে ডাউনলোড করুন" data-en="📷 Scan to Download on Mobile">📷 মোবাইলে স্ক্যান করে ডাউনলোড করুন</h2>
             <p style="color: var(--muted); font-size: 0.94rem;"
-               data-bn="কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।"
-               data-en="Viewing on a PC? Scan this QR code with your phone camera to open the download page directly.">কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।</p>
+               data-bn="কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।"
+               data-en="Viewing on a PC? Scan this QR code with your phone camera to open the download page directly.">কম্পিউটার থেকে দেখছেন? আপনার ফোনের ক্যামেরা দিয়ে নিচের QR কোডটি স্ক্যান করে সরাসরি APK ডাউনলোড করুন।</p>
             <div class="qr-wrapper">
                 <img class="qr-image" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&ecc=H&margin=0&data=https://tripuragrana.github.io/Kaobrung-Rchahmung-App/" alt="Download QR Code">
                 <img class="qr-center-logo" src="logo.png" alt="Kaobrung Logo">
@@ -1184,9 +1222,9 @@
             </div>
 
             <div class="pay-note"
-                 data-bn="<b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।"
+                 data-bn="<b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।"
                  data-en="<b>How to activate:</b> Send 100 BDT via <b>Send Money</b> to either number above (write your name as reference). Send the <b>screenshot</b> or <b>Transaction ID</b> on WhatsApp below for quick activation.">
-                <b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।
+                <b>অ্যাক্টিভেট করার নিয়ম:</b> উপরের যেকোনো নম্বরে ১০০ টাকা <b>Send Money</b> করুন (রেফারেন্সে আপনার নাম লিখুন)। এরপর পেমেন্টের <b>স্ক্রিনশট</b> অথবা <b>Transaction ID</b> নিচের WhatsApp বাটনে পাঠিয়ে দিন—সাথে সাথেই আপনার অ্যাকাউন্ট অ্যাপ্রুভ করে দেওয়া হবে।
             </div>
 
             <a href="https://wa.me/8801575449260?text=Hello%2C%20I%20want%20to%20activate%20Kaobrung%20Rchahmung%20App.%20Here%20is%20my%20payment%20details%3A" target="_blank" class="pay-wa-btn">
@@ -1199,18 +1237,18 @@
         <div class="grid">
             <div class="review-card">
                 <div class="stars">★★★★★</div>
-                <p class="review-text">“চার্চে ওয়াই-ফাই ছাড়াও প্রেজেন্টার মোড দিয়ে প্রজেক্টরে গানের লিরিক্স দেখানো যায়—অসাধারণ একটি উদ্যোগ!”</p>
-                <div class="reviewer">— সজীব ত্রিপুরা, চকরিয়া</div>
+                <p class="review-text">“চার্চে ওয়াই-ফাই ছাড়াও প্রেজেন্টার মোড দিয়ে প্রজেক্টরে গানের লিরিক্স দেখানো যায়—অসাধারণ একটি উদ্যোগ!”</p>
+                <div class="reviewer">— সজীব ত্রিপুরা, চকরিয়া</div>
             </div>
             <div class="review-card">
                 <div class="stars">★★★★★</div>
-                <p class="review-text">“উসই-বাংলা-ইংরেজি ডিকশনারিটা খুবই কাজে লাগছে। অফলাইনে খুব দ্রুত শব্দ খুঁজে পাওয়া যায়।”</p>
+                <p class="review-text">“উসই-বাংলা-ইংরেজি ডিকশনারিটা খুবই কাজে লাগছে। অফলাইনে খুব দ্রুত শব্দ খুঁজে পাওয়া যায়।”</p>
                 <div class="reviewer">— রীতা ত্রিপুরা, বান্দরবান</div>
             </div>
             <div class="review-card">
                 <div class="stars">★★★★★</div>
-                <p class="review-text">“মাত্র ১০০ টাকায় সারাজীবন ব্যবহারের সুযোগ—প্রত্যেকটি পরিবার ও যুবকদের ফোনেই এই অ্যাপটি থাকা উচিত।”</p>
-                <div class="reviewer">— ড্যানিয়েল ত্রিপুরা, খাগড়াছড়ি</div>
+                <p class="review-text">“মাত্র ১০০ টাকায় সারাজীবন ব্যবহারের সুযোগ—প্রত্যেকটি পরিবার ও যুবকদের ফোনেই এই অ্যাপটি থাকা উচিত।”</p>
+                <div class="reviewer">— ড্যানিয়েল ত্রিপুরা, খাগড়াছড়ি</div>
             </div>
         </div>
 
@@ -1218,15 +1256,15 @@
         <h2 class="section-title" data-bn="🆕 নতুন কী আছে (Changelog)" data-en="🆕 What's New (Changelog)">🆕 নতুন কী আছে (Changelog)</h2>
         <div class="changelog-card">
             <div class="changelog-header">
-                <span class="changelog-ver">Version 1.0 (Official Release)</span>
-                <span class="changelog-date">ডিসেম্বর ২০২৬</span>
+                <span class="changelog-ver" id="changelogVer">Version 1.1 (Auto-Update Ready)</span>
+                <span class="changelog-date">জানুয়ারি ২০২৭</span>
             </div>
             <ul class="changelog-list">
+                <li>অ্যাপের ভেতর থেকেই নতুন ভার্সন চেক ও ডাউনলোডের জন্য In-App Auto-Update ফিচার যুক্ত করা হয়েছে।</li>
                 <li>১,২০০+ শব্দের অফলাইন উসই-বাংলা-ইংরেজি (Kaobru) ডিকশনারি।</li>
                 <li>সম্পূর্ণ গসপেল গানের লিরিক্স ও পছন্দের গান সেভ করার Favorite List।</li>
-                <li>ডেস্কটপ ও প্রজেক্টরের জন্য ওয়াই-ফাই ভিত্তিক Presenter Mode।</li>
+                <li>ডেস্কটপ ও প্রজেক্টরের জন্য ওয়াই-ফাই ভিত্তিক Presenter Mode।</li>
                 <li>প্রতিদিন ৫টি নতুন শব্দ শেখার Daily Word ও দৈনিক পবিত্র বাণী নোটিফিকেশন।</li>
-                <li>অ্যাপের ভেতর থেকেই Kaubru Music Series ইউটিউব ভিডিও দেখার সুবিধা।</li>
             </ul>
         </div>
 
@@ -1236,25 +1274,25 @@
             <details class="faq-item">
                 <summary>১০০ টাকা কি প্রতি মাসে দিতে হবে?</summary>
                 <div class="faq-answer">
-                    না, ১০০ টাকা শুধুমাত্র <b>একবারই</b> (শুভেচ্ছা ফি হিসেবে) দিতে হবে। একবার অ্যাপ্রুভ হয়ে গেলে ভবিষ্যতের সকল আপডেটসহ সারাজীবন ফ্রি ব্যবহার করতে পারবেন।
+                    না, ১০০ টাকা শুধুমাত্র <b>একবারই</b> (শুভেচ্ছা ফি হিসেবে) দিতে হবে। একবার অ্যাপ্রুভ হয়ে গেলে ভবিষ্যতের সকল আপডেটসহ সারাজীবন ফ্রি ব্যবহার করতে পারবেন।
                 </div>
             </details>
             <details class="faq-item">
-                <summary>ইন্টারনেট ছাড়া কি অ্যাপটি চলবে?</summary>
+                <summary>ইন্টারনেট ছাড়া কি অ্যাপটি চলবে?</summary>
                 <div class="faq-answer">
-                    হ্যাঁ, প্রথমবার অ্যাডমিন অ্যাপ্রুভাল এবং সেটআপ সম্পন্ন হয়ে গেলে ডিকশনারি ও গানের লিরিক্স সম্পূর্ণ <b>অফলাইনে</b> (ইন্টারনেট ছাড়াই) ব্যবহার করতে পারবেন।
+                    হ্যাঁ, প্রথমবার অ্যাডমিন অ্যাপ্রুভাল এবং সেটআপ সম্পন্ন হয়ে গেলে ডিকশনারি ও গানের লিরিক্স সম্পূর্ণ <b>অফলাইনে</b> (ইন্টারনেট ছাড়াই) ব্যবহার করতে পারবেন।
                 </div>
             </details>
             <details class="faq-item">
-                <summary>ইনস্টল করার সময় Play Protect Warning দেখালে কী করব?</summary>
+                <summary>ইনস্টল করার সময় Play Protect Warning দেখালে কী করব?</summary>
                 <div class="faq-answer">
-                    অ্যাপটি Google Play Store-এর বাইরে থেকে সরাসরি APK হিসেবে ডাউনলোড করার কারণে অনেক ফোনে এই সতর্কবার্তা দেখায়। এটি নিরাপদ—ওয়ার্নিং এলে <b>"More details"</b>-এ ট্যাপ করে <b>"Install anyway"</b> সিলেক্ট করলেই ইনস্টল হয়ে যাবে।
+                    অ্যাপটি Google Play Store-এর বাইরে থেকে সরাসরি APK হিসেবে ডাউনলোড করার কারণে অনেক ফোনে এই সতর্কবার্তা দেখায়। এটি নিরাপদ—ওয়ার্নিং এলে <b>"More details"</b>-এ ট্যাপ করে <b>"Install anyway"</b> সিলেক্ট করলেই ইনস্টল হয়ে যাবে।
                 </div>
             </details>
             <details class="faq-item">
                 <summary>পেমেন্ট করার কতক্ষণের মধ্যে অ্যাপ চালু হবে?</summary>
                 <div class="faq-answer">
-                    পেমেন্টের স্ক্রিনশট বা Transaction ID আমাদের WhatsApp-এ পাঠানোর পর সাধারণত খুব দ্রুতই (অ্যাডমিন অনলাইনে থাকলেই সাথে সাথে) আপনার অ্যাকাউন্টটি অ্যাপ্রুভ করে দেওয়া হবে।
+                    পেমেন্টের স্ক্রিনশট বা Transaction ID আমাদের WhatsApp-এ পাঠানোর পর সাধারণত খুব দ্রুতই (অ্যাডমিন অনলাইনে থাকলেই সাথে সাথে) আপনার অ্যাকাউন্টটি অ্যাপ্রুভ করে দেওয়া হবে।
                 </div>
             </details>
         </div>
@@ -1267,7 +1305,7 @@
                 <a href="https://web.facebook.com/groups/cyaofficialgroup" target="_blank">👥 Facebook Group</a>
                 <button onclick="openPrivacyModal()">🔒 Privacy Policy</button>
             </div>
-            <p>Developed with ❤️ by <b>Grana Tripura</b> • © 2026 Kaobrung Rchahmung</p>
+            <p>Developed with ❤️ by <b>Grana Tripura</b> • © 2027 Kaobrung Rchahmung</p>
         </footer>
     </div>
 
@@ -1292,8 +1330,8 @@
             <h3>Kaobrung Rchahmung App</h3>
             <div class="modal-price-badge">অ্যাপের শুভেচ্ছা ফি মাত্র ১০০টাকা (সারাজীবন ফ্রী)</div>
             <p>অফলাইনে সব গানের লিরিক্স, কওব্রু ডিকশনারি এবং প্রেজেন্টার মোড ব্যবহার করতে আমাদের অ্যান্ড্রয়েড অ্যাপটি এখনই ডাউনলোড করুন।</p>
-            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/download/Kaobrung_rchahumung/Kaobrung.Dictionary.apk" class="modal-btn-download">
-                ⬇ Download APK (48.5 MB)
+            <a href="https://github.com/tripuragrana/Kaobrung-Rchahmung-App/releases/latest/download/Kaobrung.Rchahmung.apk" class="modal-btn-download" download>
+                ⬇ Download APK (42.25 MB)
             </a>
             <button class="modal-btn-later" onclick="closeAppPopup()">পরে দেখব (Continue to Website)</button>
         </div>
@@ -1303,7 +1341,7 @@
     <div id="shareModal" class="app-modal-overlay" onclick="if(event.target === this) closeShareModal()">
         <div class="app-modal-box">
             <button class="modal-close-btn" onclick="closeShareModal()" aria-label="Close">&times;</button>
-            <h3>🔗 অ্যাপটি শেয়ার করুন</h3>
+            <h3>🔗 অ্যাপটি শেয়ার করুন</h3>
             <div class="share-post-card">
                 <div class="share-card-top">
                     <img src="logo.png" alt="Kaobrung Rchahmung">
@@ -1316,7 +1354,7 @@
                 <div class="share-card-link">https://tripuragrana.github.io/Kaobrung-Rchahmung-App/</div>
             </div>
             <div class="share-actions">
-                <button class="share-btn native" onclick="nativeShareApp()">📤 সরাসরি শেয়ার করুন (Share Post)</button>
+                <button class="share-btn native" onclick="nativeShareApp()">📤 সরাসরি শেয়ার করুন (Share Post)</button>
                 <a class="share-btn fb" target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=https://tripuragrana.github.io/Kaobrung-Rchahmung-App/">Facebook</a>
                 <a class="share-btn wa" target="_blank" href="https://wa.me/?text=Kaobrung%20Rchahmung%20App%20-%20Kaobru%20Dictionary%20%26%20Gospel%20Songbook%20%28Offline%20%26%20Presenter%20Mode%29%0A%0A%E0%A6%A1%E0%A6%BE%E0%A6%89%E0%A6%A8%E0%A6%B2%E0%A7%8B%E0%A6%A1%20%E0%A6%B2%E0%A6%BF%E0%A6%82%E0%A6%95%3A%20https%3A%2F%2Ftripuragrana.github.io%2FKaobrung-Rchahmung-App%2F">WhatsApp</a>
                 <button class="share-btn copy" id="copyShareBtn" onclick="copySharePost()">📋 লিংক ও ক্যাপশন কপি করুন</button>
@@ -1329,16 +1367,29 @@
         <div class="app-modal-box privacy-box">
             <button class="modal-close-btn" onclick="closePrivacyModal()" aria-label="Close">&times;</button>
             <h3 style="margin-bottom: 14px;">🔒 Privacy Policy</h3>
-            <p><b>Kaobrung Rchahmung</b> অ্যাপটি ব্যবহারকারীদের গোপনীয়তাকে সর্বোচ্চ সম্মান করে।</p>
-            <p><b>১. তথ্য সংগ্রহ:</b> অ্যাপটি মূলত অফলাইনে কাজ করে। শুধুমাত্র প্রাথমিক অ্যাকাউন্ট ভেরিফিকেশন ও অ্যাডমিন অ্যাপ্রুভালের জন্য আপনার দেওয়া নাম/যোগাযোগের তথ্য ব্যবহৃত হয়।</p>
-            <p><b>২. ডেটা সুরক্ষা:</b> আমরা কোনো তৃতীয় পক্ষের (Third-party) কাছে আপনার ব্যক্তিগত তথ্য বিক্রি বা শেয়ার করি না।</p>
-            <p><b>৩. লোকাল নেটওয়ার্ক:</b> Presenter Mode ব্যবহার করার সময় শুধুমাত্র আপনার নিজের Wi-Fi নেটওয়ার্কে ফোন ও কম্পিউটারের মধ্যে লিরিক্স দেখানো হয়।</p>
+            <p><b>Kaobrung Rchahmung</b> অ্যাপটি ব্যবহারকারীদের গোপনীয়তাকে সর্বোচ্চ সম্মান করে।</p>
+            <p><b>১. তথ্য সংগ্রহ:</b> অ্যাপটি মূলত অফলাইনে কাজ করে। শুধুমাত্র প্রাথমিক অ্যাকাউন্ট ভেরিফিকেশন ও অ্যাডমিন অ্যাপ্রুভালের জন্য আপনার দেওয়া নাম/যোগাযোগের তথ্য ব্যবহৃত হয়।</p>
+            <p><b>২. ডেটা সুরক্ষা:</b> আমরা কোনো তৃতীয় পক্ষের (Third-party) কাছে আপনার ব্যক্তিগত তথ্য বিক্রি বা শেয়ার করি না।</p>
+            <p><b>৩. লোকাল নেটওয়ার্ক:</b> Presenter Mode ব্যবহার করার সময় শুধুমাত্র আপনার নিজের Wi-Fi নেটওয়ার্কে ফোন ও কম্পিউটারের মধ্যে লিরিক্স দেখানো হয়।</p>
             <p style="margin-bottom: 0;"><b>যোগাযোগ:</b> কোনো প্রশ্ন থাকলে WhatsApp (01575449260) অথবা সরাসরি কল (01600835100)-এ যোগাযোগ করুন।</p>
         </div>
     </div>
 
     <!-- Scripts -->
     <script>
+        // Auto-sync latest version name from GitHub version.json
+        fetch('https://raw.githubusercontent.com/tripuragrana/Kaobrung-Rchahmung-App/main/version.json')
+            .then(res => res.json())
+            .then(data => {
+                if (data && data.versionName) {
+                    const navBadge = document.getElementById('navVersionBadge');
+                    const changelogVer = document.getElementById('changelogVer');
+                    if (navBadge) navBadge.innerText = 'v' + data.versionName + ' Official';
+                    if (changelogVer) changelogVer.innerText = 'Version ' + data.versionName + ' (Auto-Update Ready)';
+                }
+            })
+            .catch(() => {});
+
         // App Download Popup
         window.addEventListener('load', function() {
             if (!sessionStorage.getItem('kaobrungPopupShown')) {
@@ -1410,7 +1461,7 @@
             const fullText = shareData.title + '\n' + shareData.text + '\nডাউনলোড লিংক: ' + shareData.url;
             navigator.clipboard.writeText(fullText).then(function() {
                 const btn = document.getElementById('copyShareBtn');
-                btn.innerText = '✅ কপি হয়েছে!';
+                btn.innerText = '✅ কপি হয়েছে!';
                 setTimeout(() => { btn.innerText = '📋 লিংক ও ক্যাপশন কপি করুন'; }, 2000);
             });
         }
